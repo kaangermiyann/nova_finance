@@ -1,0 +1,63 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+venv_test/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.claude/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+*.cover
+
+# Documentation
+docs/_build/
+Documentation/
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Docker
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Logs (will be mounted as volume)
+logs/*.log
+
+# Data (will be mounted as volume)
+data/*.csv
+data/*.json
+
+# Models (will be mounted as volume)
+models/*.h5
+models/*.pkl
+
+# Environment
+.env
+.env.local
+
+# Misc
+*.md
+!README.md
+.DS_Store

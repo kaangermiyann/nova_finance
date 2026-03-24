@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  nova-finance:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nova-finance-app
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount source code for hot reload
+      - ./src:/app/src
+      # Mount data, logs, and models
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./models:/app/models
+    environment:
+      - PYTHONUNBUFFERED=1
+      - LOG_LEVEL=INFO
+    env_file:
+      - .env
+    restart: unless-stopped
+    networks:
+      - nova-network
+
+  # PostgreSQL database (opsiyonel - gerekirse aktifleştir)
+  # postgres:
+  #   image: postgres:16
+  #   container_name: nova-postgres
+  #   environment:
+  #     POSTGRES_USER: nova
+  #     POSTGRES_PASSWORD: nova123
+  #     POSTGRES_DB: nova_finance
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   networks:
+  #     - nova-network
+  #   restart: unless-stopped
+
+networks:
+  nova-network:
+    driver: bridge
+
+# volumes:
+#   postgres_data:
